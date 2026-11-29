@@ -34,7 +34,7 @@ export function ElseAboutSection() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative sticky top-0 z-20 flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-black text-white py-24 sm:py-32 border-t border-white/12 shadow-[0_-28px_70px_rgba(0,0,0,0.92)]"
+      className="relative sticky top-0 z-20 flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-black text-white py-24 sm:py-32"
     >
       <motion.div
         variants={containerVariants}
