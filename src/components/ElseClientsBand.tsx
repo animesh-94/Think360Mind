@@ -13,18 +13,16 @@ interface ClientLogo {
 
 const CLIENT_LOGOS_ROW_1: ClientLogo[] = [
   { name: 'Arch Events', src: '/assets/client-logos/arch-events.jpg' },
-  { name: 'ICPA', src: '/assets/client-logos/icpa.jpg' },
-  { name: 'Swan Energy Limited', src: '/assets/client-logos/swan-energy.jpg' },
   { name: 'Heartlink', src: '/assets/client-logos/heartlink.jpg' },
   { name: 'Urban Dancera', src: '/assets/client-logos/urban-dancera.jpg' },
   { name: 'Kidway Global Online School', src: '/assets/client-logos/kidway.jpg' },
   { name: 'The Strat Genius Academy', src: '/assets/client-logos/strat-genius.jpg' },
   { name: 'Country Hills Resort', src: '/assets/client-logos/country-hills.jpg' },
   { name: 'Alpa Apoorva', src: '/assets/client-logos/alpa-apoorva.jpg' },
+  { name: 'Kindness Practice Foundation', src: '/assets/client-logos/kindness-practice.jpg' },
 ];
 
 const CLIENT_LOGOS_ROW_2: ClientLogo[] = [
-  { name: 'Kindness Practice Foundation', src: '/assets/client-logos/kindness-practice.jpg' },
   { name: 'Bellurét', src: '/assets/client-logos/belluret.jpg' },
   { name: 'BHN', src: '/assets/client-logos/bhn.jpg' },
   { name: 'CarePlus+', src: '/assets/client-logos/careplus.jpg' },
@@ -81,7 +79,7 @@ export function ElseClientsBand() {
 
           <p className="mt-3 font-sans text-sm text-neutral-600 leading-relaxed">
             Work delivered across agency engagements and outsourced collaborations for brands across
-            healthcare, hospitality, education, luxury beauty, energy, and global trade.
+            healthcare, hospitality, education, luxury beauty, and global trade.
           </p>
         </motion.div>
       </div>

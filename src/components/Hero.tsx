@@ -2,8 +2,7 @@
 
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import { FftOceanBackground } from './fft-ocean';
+import { DitherShader } from './ui/dither-shader';
 
 const SMOOTH_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -25,12 +24,23 @@ export function Hero() {
       aria-labelledby="hero-heading"
       className="relative w-full min-h-[100svh] bg-black text-white overflow-hidden flex flex-col justify-between"
     >
-      {/* Vercel vgpu "Particles ocean" (fft-ocean) WebGPU background with subtle Neon Volt crest glint */}
+      {/* Full-bleed edge-to-edge @aceternity/dither-shader background (restored from commit 6a0fc02) */}
       <div className="absolute inset-0 z-0">
-        <FftOceanBackground />
+        <DitherShader
+          gridSize={3}
+          speed={0.6}
+          ditherMode="bayer"
+          primaryColor={[0.96, 0.96, 0.98]}
+          backgroundColor={[0.02, 0.02, 0.03]}
+          interactive={true}
+        />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_62%_48%_at_50%_42%,rgba(0,0,0,0.62)_0%,rgba(0,0,0,0.22)_64%,rgba(0,0,0,0.68)_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,0,0,0.82)_0%,rgba(0,0,0,0.56)_58%,transparent_92%)] sm:bg-[radial-gradient(circle_at_25%_50%,rgba(0,0,0,0.86)_0%,rgba(0,0,0,0.52)_52%,transparent_88%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_78%_55%,rgba(204,255,0,0.11)_0%,transparent_58%)]"
         />
         <div
           aria-hidden="true"
@@ -61,34 +71,6 @@ export function Hero() {
           Think360 Media is your 360° Growth Partner: uniting branding, creativity, media,
           performance, and communication under one shared vision.
         </motion.p>
-
-        {/* Crisp Monochrome Action Row (Neon Volt reserved strictly for tactile hover feedback) */}
-        <motion.div
-          {...reveal(0.28)}
-          className="mt-9 sm:mt-11 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 w-full sm:w-auto"
-        >
-          <a
-            href="#contact"
-            className="group inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-white px-8 py-3 font-sans text-[13px] font-extrabold uppercase tracking-[0.12em] text-black transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#CCFF00] hover:text-black active:scale-[0.98]"
-          >
-            <span>Let&apos;s Build What&apos;s Next</span>
-            <ArrowUpRight
-              className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              aria-hidden="true"
-            />
-          </a>
-
-          <a
-            href="#work"
-            className="group inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-full border border-white/25 bg-black/45 px-7 py-3 font-sans text-[13px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-md transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-white hover:bg-white/10"
-          >
-            <span>Selected Work</span>
-            <ArrowDown
-              className="size-4 text-neutral-300 transition-transform duration-300 group-hover:translate-y-0.5 group-hover:text-white"
-              aria-hidden="true"
-            />
-          </a>
-        </motion.div>
       </div>
 
       {/* Minimal Scroll Cue */}

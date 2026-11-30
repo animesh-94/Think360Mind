@@ -25,83 +25,129 @@ const DECK_CARDS: ShowcaseWork[] = [
     id: 'heartlink',
     code: '01',
     client: 'Heartlink',
-    tag: 'Branding & Discovery',
-    title: 'Connecting Souls & Families',
-    image: '/assets/work/heartlink.jpg',
+    tag: 'Branding & Editorial',
+    title: 'A Rare Kind of Connection',
+    image: '/IMG_3557.JPG.jpeg',
+    imagePosition: 'object-center',
     summary:
-      'Strategy-led identity refresh paired with clean digital journeys, social storytelling, and search discovery for families.',
-    impact: 'Consistent recognition & higher organic engagement',
-    fromXRatio: -0.82,
-    fromYRatio: -0.72,
-    fromRot: -32,
-    bundleX: -12,
-    bundleY: 8,
-    bundleRot: -7.5,
-  },
-  {
-    id: 'urban-dancera',
-    code: '02',
-    client: 'Urban Dancera',
-    tag: 'Creative & Social',
-    title: 'Educate. Entertain. Empower.',
-    image: '/assets/work/urban-dancera.jpg',
-    summary:
-      'High-energy creative production, consistent social media storytelling, and authentic creator collaborations built for community growth.',
-    impact: 'Sustained audience growth & community loyalty',
-    fromXRatio: 0.85,
-    fromYRatio: -0.66,
-    fromRot: 28,
-    bundleX: 13,
-    bundleY: -6,
-    bundleRot: 5.8,
+      'Bespoke matchmaking and family consulting campaign blending warm editorial print storytelling with modern digital brand positioning.',
+    impact: 'Trust-first brand recall & meaningful family enquiries',
+    fromXRatio: -0.86,
+    fromYRatio: -0.74,
+    fromRot: -30,
+    bundleX: -14,
+    bundleY: 9,
+    bundleRot: -8.2,
   },
   {
     id: 'belluret',
-    code: '03',
+    code: '02',
     client: 'Bellurét',
-    tag: 'Brand & E-Commerce',
-    title: 'Your Undeniable Beauty',
-    image: '/assets/work/belluret.jpg',
+    tag: 'Beauty Launch & D2C',
+    title: "It's Live. And It's Yours First.",
+    image: '/IMG_3441.JPG.jpeg',
+    imagePosition: 'object-center',
     summary:
-      'Integrated luxury brand identity, conversion-focused storefront experience, creative production, and performance media.',
-    impact: 'Cohesive luxury presence & scalable growth funnel',
-    fromXRatio: -0.78,
-    fromYRatio: 0.76,
+      'Luxury ribbon-wrapped product launch creative and Bellurét Cercle early-access prebook campaign across skincare and scalp care.',
+    impact: 'High-intent launch prebooks & cohesive luxury shelf presence',
+    fromXRatio: 0.86,
+    fromYRatio: -0.68,
+    fromRot: 28,
+    bundleX: 14,
+    bundleY: -7,
+    bundleRot: 6.4,
+  },
+  {
+    id: 'country-hills',
+    code: '03',
+    client: 'Country Hills Resort',
+    tag: 'Hospitality & Social',
+    title: 'Pet-Friendly Villa Getaways',
+    image: '/IMG_3560.PNG',
+    imagePosition: 'object-center',
+    summary:
+      'Warm lifestyle hospitality creatives highlighting family stays and pet-friendly villas designed to convert weekend getaway planners.',
+    impact: 'Stronger social reach & direct villa booking enquiries',
+    fromXRatio: -0.82,
+    fromYRatio: 0.78,
     fromRot: 24,
-    bundleX: -6,
-    bundleY: -8,
-    bundleRot: -3.2,
+    bundleX: -8,
+    bundleY: -9,
+    bundleRot: -4.2,
   },
   {
-    id: 'swan-energy',
+    id: 'kidway',
     code: '04',
-    client: 'Swan Energy Limited',
-    tag: 'Digital & SEO',
-    title: 'Enterprise Brand Presence',
-    image: '/assets/work/swan-energy.jpg',
+    client: 'Kidway Global',
+    tag: 'EdTech & Lead Gen',
+    title: 'Think. Learn. Lead.',
+    image: '/IMG_3556.JPG.jpeg',
+    imagePosition: 'object-top',
     summary:
-      'Structured web architecture, clear multi-sector corporate positioning, and search engine visibility at enterprise scale.',
-    impact: 'Unified corporate credibility across audiences',
-    fromXRatio: 0.82,
-    fromYRatio: 0.74,
-    fromRot: -27,
-    bundleX: 8,
+      'High-clarity admission creatives spotlighting 1-to-1 online classes and dedicated learning support for children with special needs.',
+    impact: '1,000+ satisfied parents reached worldwide',
+    fromXRatio: 0.84,
+    fromYRatio: 0.76,
+    fromRot: -26,
+    bundleX: 10,
     bundleY: 9,
-    bundleRot: 3.6,
+    bundleRot: 4.6,
   },
   {
-    id: 'arch-events',
+    id: 'bhn-careplus',
     code: '05',
-    client: 'Arch Events',
-    tag: 'Branding, PR & Offline',
-    title: 'Experiential Brand Storytelling',
-    image: '/assets/work/arch-events.jpg',
+    client: 'BHN CarePlus+',
+    tag: 'Healthcare & Trust',
+    title: 'Professional Care. Personal Attention.',
+    image: '/IMG_3558.JPG.jpeg',
+    imagePosition: 'object-top',
+    gallery: ['/IMG_3558.JPG.jpeg', '/IMG_3555.JPG.jpeg'],
     summary:
-      'Strategy-led creative direction, PR positioning, and a cohesive digital presence extending live experiential impact.',
-    impact: 'Distinct brand recall across live & digital channels',
-    fromXRatio: 0.05,
+      'Compassionate healthcare creatives across Assisted Living, CarePlus+ Dementia Care, and Home Healthcare in Mumbai and Pune.',
+    impact: 'Direct family enquiries built on clinical trust & empathy',
+    fromXRatio: -0.15,
+    fromYRatio: -0.88,
+    fromRot: 18,
+    bundleX: -4,
+    bundleY: 4,
+    bundleRot: -2.1,
+  },
+  {
+    id: 'ajinkya-tours',
+    code: '06',
+    client: 'Ajinkya Tours',
+    tag: 'Travel & Performance',
+    title: 'Plan Your Spiritual Getaway',
+    image: '/IMG_3554.JPG.jpeg',
+    imagePosition: 'object-top',
+    summary:
+      'Structured 8-day pilgrimage & sightseeing tour creatives highlighting destinations, full inclusions, and instant enquiry response.',
+    impact: 'Consistent seasonal tour enquiries & group bookings',
+    fromXRatio: 0.2,
+    fromYRatio: 0.88,
+    fromRot: -19,
+    bundleX: 5,
+    bundleY: -4,
+    bundleRot: 2.8,
+  },
+  {
+    id: 'study-break-cafe',
+    code: '07',
+    client: 'QSR & Café Campaigns',
+    tag: 'Food & Social Media',
+    title: 'Broke but Hungry? We Got You.',
+    image: '/Paneer%20Burger%20and%20Treats%20Poster%20(1).png',
+    imagePosition: 'object-center',
+    gallery: [
+      '/Paneer%20Burger%20and%20Treats%20Poster%20(1).png',
+      '/Friends,%20Food,%20and%20Study%20Breaks%20(1).png',
+    ],
+    summary:
+      'Bold menu posters and student-focused Study Break Combo creatives crafted for cravings, local buzz, and repeat café footfall.',
+    impact: 'Scroll-stopping QSR engagement & combo-offer conversion',
+    fromXRatio: 0.04,
     fromYRatio: -0.86,
-    fromRot: 16,
+    fromRot: 14,
     bundleX: 0,
     bundleY: 0,
     bundleRot: 0,
@@ -200,18 +246,18 @@ export function ElseHeroStage() {
     let rafId = 0;
     let lastTs = performance.now();
 
-    // Generous non-overlapping elliptical radii sized cleanly for the larger showcase cards
+    // Generous non-overlapping elliptical radii tuned cleanly for 7 showcase cards
     const computeRadii = (w: number, h: number) => {
       if (w >= 1280) {
-        return { rx: Math.min(w * 0.4, 535), ry: Math.min(h * 0.3, 240) };
+        return { rx: Math.min(w * 0.415, 560), ry: Math.min(h * 0.315, 255) };
       }
       if (w >= 1024) {
-        return { rx: Math.min(w * 0.39, 445), ry: Math.min(h * 0.295, 224) };
+        return { rx: Math.min(w * 0.4, 455), ry: Math.min(h * 0.305, 234) };
       }
       if (w >= 640) {
-        return { rx: Math.min(w * 0.35, 265), ry: Math.min(h * 0.27, 196) };
+        return { rx: Math.min(w * 0.36, 275), ry: Math.min(h * 0.28, 205) };
       }
-      return { rx: Math.min(w * 0.32, 122), ry: Math.min(h * 0.26, 178) };
+      return { rx: Math.min(w * 0.34, 130), ry: Math.min(h * 0.27, 188) };
     };
 
     const applyStageLayers = (p: number) => {
@@ -420,7 +466,7 @@ export function ElseHeroStage() {
                   zIndex: 10 + index,
                   opacity: 0,
                 }}
-                className="absolute left-1/2 top-1/2 -ml-[67px] -mt-[89px] h-[178px] w-[134px] sm:-ml-[86px] sm:-mt-[112px] sm:h-[224px] sm:w-[172px] lg:-ml-[103px] lg:-mt-[133px] lg:h-[266px] lg:w-[206px] xl:-ml-[114px] xl:-mt-[146px] xl:h-[292px] xl:w-[228px] will-change-transform"
+                className="absolute left-1/2 top-1/2 -ml-[58px] -mt-[76px] h-[152px] w-[116px] sm:-ml-[74px] sm:-mt-[96px] sm:h-[192px] sm:w-[148px] lg:-ml-[88px] lg:-mt-[113px] lg:h-[226px] lg:w-[176px] xl:-ml-[98px] xl:-mt-[125px] xl:h-[250px] xl:w-[196px] will-change-transform"
               >
                 {!isExpanded && (
                   <div className="h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.12] hover:-translate-y-1.5 will-change-transform">
@@ -444,7 +490,7 @@ export function ElseHeroStage() {
                         <img
                           src={work.image}
                           alt={work.client}
-                          className="h-full w-full object-cover opacity-82 transition-opacity duration-300 group-hover:opacity-95"
+                          className={`h-full w-full object-cover ${work.imagePosition ?? 'object-center'} opacity-92 transition-opacity duration-300 group-hover:opacity-100`}
                         />
                       </motion.div>
 

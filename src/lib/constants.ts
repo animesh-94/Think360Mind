@@ -93,8 +93,6 @@ export interface ClientItem {
 
 export const CLIENTS: ClientItem[] = [
   { name: 'Arch Events', logo: '/assets/clients/arch-events.svg', width: 240, height: 96 },
-  { name: 'ICFA', logo: '/assets/clients/icfa.svg', width: 240, height: 96 },
-  { name: 'Swan Energy', logo: '/assets/clients/swan-energy.svg', width: 240, height: 96 },
   { name: 'HeartLink', logo: '/assets/clients/heartlink.svg', width: 240, height: 96 },
   { name: 'Urban Dancera', logo: '/assets/clients/urban-dancera.svg', width: 240, height: 96 },
   { name: 'Kidway Global', logo: '/assets/clients/kidway-global.svg', width: 240, height: 96 },

@@ -20,20 +20,6 @@ const DELIVERED_COMPANIES: DeliveredCompanyCard[] = [
     market: 'India & UAE',
   },
   {
-    name: 'ICFA',
-    logo: '/assets/clients/icfa.svg',
-    category: 'INSTITUTIONAL',
-    deliverable: 'Digital Portal, Search Taxonomy & PR',
-    market: 'Pan-India',
-  },
-  {
-    name: 'Swan Energy',
-    logo: '/assets/clients/swan-energy.svg',
-    category: 'ENTERPRISE INFRA',
-    deliverable: 'Corporate Web Architecture & SEO',
-    market: 'Global',
-  },
-  {
     name: 'HeartLink',
     logo: '/assets/clients/heartlink.svg',
     category: 'HEALTHCARE TECH',
