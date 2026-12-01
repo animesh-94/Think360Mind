@@ -1,0 +1,31 @@
+1:"$Sreact.fragment"
+2:"static/chunks/app/layout-7a8b79bc46137165.js"
+3:I[9136,["177","$2"],"SmoothScroll"]
+4:I[7121,[],""]
+5:I[4581,[],""]
+7:"static/chunks/914-5d6452c20697a636.js"
+8:"static/chunks/app/page-976cefe382cb9c4d.js"
+9:I[8481,["914","$7","974","$8"],"Header"]
+a:I[2409,["914","$7","974","$8"],"ElseHeroStage"]
+b:"ElseAboutSection"
+c:I[6081,["914","$7","974","$8"],"$b"]
+d:"ElseServicesSection"
+e:I[7510,["914","$7","974","$8"],"$d"]
+f:I[1917,["914","$7","974","$8"],"ElseClientsBand"]
+10:"ElseContactSection"
+11:I[428,["914","$7","974","$8"],"$10"]
+12:I[1807,["914","$7","974","$8"],"Footer"]
+13:I[484,[],"OutletBoundary"]
+14:"$Sreact.suspense"
+16:"ViewportBoundary"
+17:I[484,[],"$16"]
+19:"MetadataBoundary"
+1a:I[484,[],"$19"]
+1c:I[7123,[],"default",1]
+:HL["/_next/static/css/af8f8f28b6568542.css","style"]
+6:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"min-h-dvh flex flex-col bg-black relative overflow-x-clip","children":[["$","div",null,{"className":"relative z-10 bg-black text-white rounded-b-3xl sm:rounded-b-[4rem] overflow-x-clip shadow-[0_24px_80px_rgba(0,0,0,0.65)]","children":[["$","$L9",null,{}],["$","main",null,{"id":"main-content","className":"w-full relative","children":[["$","$La",null,{}],["$","$Lc",null,{}],["$","$Le",null,{}],["$","$Lf",null,{}],["$","$L11",null,{}]]}]]}],["$","$L12",null,{}]]}],null,["$","$L13",null,{"children":["$","$14",null,{"name":"Next.MetadataOutlet","children":"$@15"}]}]]}],"p":false,"v":null}}]]
+0:{"P":null,"c":["",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/af8f8f28b6568542.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"className":"min-h-dvh bg-black text-[var(--text-primary)] antialiased","children":[["$","$L3",null,{}],["$","a",null,{"href":"#main-content","className":"sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-black focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white","children":"Skip to main content"}],["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]}]]}],"p":false,"v":null},"c":"$Q6"},"h":{"r":["$","$1","h",{"children":[null,["$","$L17",null,{"children":"$L18"}],["$","$L1a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$14",null,{"name":"Next.Metadata","children":"$L1b"}]}],null]}],null]}],"p":false,"v":null}},"m":"$undefined","G":["$1c",[]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"Mc8l-Ws3m9QYS9jIGFaor"}
+18:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+1d:I[6869,[],"IconMark"]
+15:null
+1b:[["$","title","0",{"children":"Think360 Media — 360° Growth Partner | Building Brands From Every Angle"}],["$","meta","1",{"name":"description","content":"Think360 Media brings branding, creativity, media, performance, and communication together under one shared vision to build consistent, memorable, and future-ready brands."}],["$","meta","2",{"name":"keywords","content":"Think360 Media,360 Growth Partner,branding and creative agency Mumbai,performance marketing,social media marketing,SEO,media planning and buying,AI marketing solutions,Wadala Mumbai digital agency"}],["$","link","3",{"rel":"icon","href":"/icon.svg?a6baf9d9fcba1012","type":"image/svg+xml","sizes":"any"}],["$","$L1d","4",{}]]

@@ -1,0 +1,21 @@
+Options -MultiViews
+RewriteEngine On
+
+# Force HTTPS on Hostinger
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Redirect /contact to homepage contact section
+RewriteRule ^contact/?$ /#contact [R=302,NE,L]
+
+# Route /api/contact to PHP handler on Hostinger Premium Web Hosting
+RewriteRule ^api/contact/?$ /api/contact.php [L,QSA]
+
+# Serve static Next.js exported HTML files cleanly without .html extension
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+
+# Custom 404 fallback
+ErrorDocument 404 /404.html
