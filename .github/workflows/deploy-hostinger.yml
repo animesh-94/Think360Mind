@@ -1,0 +1,49 @@
+name: Build & Publish to Hostinger Branch
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hostinger-deploy-main
+  cancel-in-progress: true
+
+jobs:
+  build-and-publish:
+    name: Build Static Export & Push to hostinger-deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Next.js static export
+        run: npm run build
+
+      - name: Verify exported Hostinger files
+        run: |
+          test -f out/index.html
+          test -f out/.htaccess
+          test -f out/api/contact.php
+
+      - name: Publish out/ to hostinger-deploy branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: hostinger-deploy
+          publish_dir: ./out
+          commit_message: "deploy: hostinger build from ${{ github.sha }}"

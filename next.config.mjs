@@ -5,19 +5,14 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'export',
   reactStrictMode: true,
   devIndicators: false,
+  images: {
+    unoptimized: true,
+  },
   turbopack: {
     root: __dirname,
-  },
-  async redirects() {
-    return [
-      {
-        source: '/contact',
-        destination: '/#contact',
-        permanent: false,
-      },
-    ];
   },
 };
 
