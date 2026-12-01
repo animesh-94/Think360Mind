@@ -55,14 +55,22 @@ function smtp_command($socket, string $command, array $expectedCodes): array {
     return [true, $resp];
 }
 
-function send_via_smtp(array $cfg, string $to, string $replyTo, string $subject, string $textBody): array {
+function encode_mime_header(string $value): string {
+    $clean = sanitize_header($value);
+    if ($clean === '') {
+        return '';
+    }
+    return '=?UTF-8?B?' . base64_encode($clean) . '?=';
+}
+
+function send_via_smtp(array $cfg, string $to, string $replyTo, string $senderName, string $subject, string $textBody): array {
     $host = (string) ($cfg['host'] ?? 'smtp.hostinger.com');
     $port = (int) ($cfg['port'] ?? 465);
     $encryption = strtolower((string) ($cfg['encryption'] ?? ($port === 587 ? 'tls' : 'ssl')));
     $username = (string) ($cfg['username'] ?? '');
     $password = (string) ($cfg['password'] ?? '');
     $fromEmail = (string) ($cfg['from_email'] ?? $username);
-    $fromName = sanitize_header((string) ($cfg['from_name'] ?? 'Think360 Media Website'));
+    $displayName = sanitize_header($senderName) ?: sanitize_header((string) ($cfg['from_name'] ?? 'Think360 Media Website'));
 
     if ($host === '' || $username === '' || $password === '' || $fromEmail === '') {
         return [false, 'Incomplete SMTP configuration in smtp-config.php.'];
@@ -139,16 +147,17 @@ function send_via_smtp(array $cfg, string $to, string $replyTo, string $subject,
             return [false, $msg];
         }
 
-        $encodedSubject = '=?UTF-8?B?' . base64_encode(sanitize_header($subject)) . '?=';
+        $encodedFromName = encode_mime_header($displayName);
+        $encodedSubject = encode_mime_header($subject);
         $messageId = '<' . bin2hex(random_bytes(10)) . '@' . $ehloHost . '>';
         $dateHeader = gmdate('D, d M Y H:i:s') . ' +0000';
 
         $headers = [
             "Date: {$dateHeader}",
             "Message-ID: {$messageId}",
-            "From: \"{$fromName}\" <{$fromEmail}>",
+            "From: {$encodedFromName} <{$fromEmail}>",
             "To: <{$to}>",
-            'Reply-To: ' . sanitize_header($replyTo),
+            "Reply-To: {$encodedFromName} <" . sanitize_header($replyTo) . '>',
             "Subject: {$encodedSubject}",
             'MIME-Version: 1.0',
             'Content-Type: text/plain; charset=UTF-8',
@@ -246,7 +255,7 @@ $messageBody = implode("\r\n", [
 
 if ($smtpConfig !== null) {
     $recipientEmail = sanitize_header((string) ($smtpConfig['to_email'] ?? $smtpConfig['username'] ?? ''));
-    [$sent, $detail] = send_via_smtp($smtpConfig, $recipientEmail, $email, $subject, $messageBody);
+    [$sent, $detail] = send_via_smtp($smtpConfig, $recipientEmail, $email, $name, $subject, $messageBody);
     if (!$sent) {
         error_log("[Think360 Contact SMTP Error] {$referenceId}: {$detail}");
         http_response_code(500);
@@ -269,9 +278,10 @@ if ($smtpConfig !== null) {
 // Fallback if smtp-config.php has not been created on Hostinger yet
 $fallbackRecipient = 'admin@think360media.in';
 $fallbackFrom = 'admin@think360media.in';
+$encodedSender = encode_mime_header($name) ?: 'Think360 Media Website';
 $headers = implode("\r\n", [
-    "From: Think360 Media Website <{$fallbackFrom}>",
-    'Reply-To: ' . sanitize_header($email),
+    "From: {$encodedSender} <{$fallbackFrom}>",
+    "Reply-To: {$encodedSender} <" . sanitize_header($email) . '>',
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
 ]);
