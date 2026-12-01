@@ -1,4 +1,4 @@
-Options -MultiViews
+DirectoryIndex index.html
 RewriteEngine On
 
 # Force HTTPS on Hostinger
