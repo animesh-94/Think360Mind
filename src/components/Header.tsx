@@ -165,7 +165,9 @@ export function Header() {
 
         <div className="flex items-center gap-2.5">
           <a
-            href="#contact"
+            href="https://www.instagram.com/think360media_?bqrl=MXNzcWI3cm02YzVlYw=="
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label="Instagram"
             tabIndex={hidden ? -1 : 0}
             className="inline-flex size-8 items-center justify-center text-white hover:text-[#CCFF00] transition-colors"
@@ -177,17 +179,9 @@ export function Header() {
             </svg>
           </a>
           <a
-            href="#contact"
-            aria-label="Facebook"
-            tabIndex={hidden ? -1 : 0}
-            className="inline-flex size-8 items-center justify-center text-white hover:text-[#CCFF00] transition-colors"
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" className="size-[17px]" aria-hidden="true">
-              <path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z" />
-            </svg>
-          </a>
-          <a
-            href="#contact"
+            href="https://www.linkedin.com/company/think360media/"
+            target="_blank"
+            rel="noopener noreferrer"
             aria-label="LinkedIn"
             tabIndex={hidden ? -1 : 0}
             className="inline-flex size-8 items-center justify-center text-white hover:text-[#CCFF00] transition-colors"
@@ -255,7 +249,9 @@ export function Header() {
         <div className="flex items-center gap-5 lg:gap-7">
           <div className="flex items-center gap-4 lg:gap-5">
             <a
-              href="#contact"
+              href="https://www.instagram.com/think360media_?bqrl=MXNzcWI3cm02YzVlYw=="
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="Instagram"
               tabIndex={hidden ? -1 : 0}
               className="inline-flex size-9 items-center justify-center rounded-full text-white/90 hover:text-[#CCFF00] transition-colors duration-300"
@@ -267,17 +263,9 @@ export function Header() {
               </svg>
             </a>
             <a
-              href="#contact"
-              aria-label="Facebook"
-              tabIndex={hidden ? -1 : 0}
-              className="inline-flex size-9 items-center justify-center rounded-full text-white/90 hover:text-[#CCFF00] transition-colors duration-300"
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" className="size-[18px]" aria-hidden="true">
-                <path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z" />
-              </svg>
-            </a>
-            <a
-              href="#contact"
+              href="https://www.linkedin.com/company/think360media/"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="LinkedIn"
               tabIndex={hidden ? -1 : 0}
               className="inline-flex size-9 items-center justify-center rounded-full text-white/90 hover:text-[#CCFF00] transition-colors duration-300"

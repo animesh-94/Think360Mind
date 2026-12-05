@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
+import { AlertCircle, ArrowRight, CheckCircle2, Globe, Loader2, MapPin, Phone } from 'lucide-react';
 import { FallingLeaves } from 'falling-leaves/react';
 
 const SMOOTH_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -160,33 +160,42 @@ export function ElseContactSection() {
               </p>
             </div>
 
-            <div className="space-y-2.5 border-t border-white/10 pt-5 font-sans text-sm">
+            <div className="space-y-3 border-t border-white/10 pt-5 font-sans text-sm">
               <a
                 href="tel:+917045405070"
-                className="block font-semibold text-white hover:text-[#CCFF00] transition-colors duration-200"
+                className="group flex items-center gap-3 font-semibold text-white hover:text-[#CCFF00] transition-colors duration-200"
               >
-                +91 7045405070
+                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/[0.03] text-neutral-400 transition-colors duration-200 group-hover:border-[#CCFF00]/50 group-hover:text-[#CCFF00]">
+                  <Phone className="size-3.5" aria-hidden="true" />
+                </span>
+                <span>+91 7045405070</span>
               </a>
               <a
                 href="https://www.think360media.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block font-medium text-neutral-300 hover:text-white transition-colors duration-200"
+                className="group flex items-center gap-3 font-medium text-neutral-300 hover:text-white transition-colors duration-200"
               >
-                www.Think360media.in
+                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/[0.03] text-neutral-400 transition-colors duration-200 group-hover:border-white/40 group-hover:text-white">
+                  <Globe className="size-3.5" aria-hidden="true" />
+                </span>
+                <span>www.Think360media.in</span>
               </a>
-              <p className="text-neutral-400 leading-relaxed max-w-xs">
-                Shram Jeevan Premises, Office no. 408, Wadala 400037
-              </p>
+              <div className="flex items-start gap-3 text-neutral-400 leading-relaxed max-w-xs">
+                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/[0.03] text-neutral-400 mt-0.5">
+                  <MapPin className="size-3.5" aria-hidden="true" />
+                </span>
+                <span>Shram Jeevan Premises, Office no. 408, Wadala 400037</span>
+              </div>
             </div>
 
             <div className="flex items-center gap-3 pt-1">
               <a
-                href="https://www.think360media.in"
+                href="https://www.instagram.com/think360media_?bqrl=MXNzcWI3cm02YzVlYw=="
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Think360 Media Instagram"
-                className="inline-flex size-9 items-center justify-center rounded-full border border-white/15 text-neutral-300 hover:border-white hover:text-white transition-colors duration-200"
+                className="inline-flex size-9 items-center justify-center rounded-full border border-white/15 text-neutral-300 hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors duration-200"
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden="true">
                   <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
@@ -195,22 +204,11 @@ export function ElseContactSection() {
                 </svg>
               </a>
               <a
-                href="https://www.think360media.in"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Think360 Media Facebook"
-                className="inline-flex size-9 items-center justify-center rounded-full border border-white/15 text-neutral-300 hover:border-white hover:text-white transition-colors duration-200"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor" className="size-4" aria-hidden="true">
-                  <path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z" />
-                </svg>
-              </a>
-              <a
-                href="https://www.think360media.in"
+                href="https://www.linkedin.com/company/think360media/"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Think360 Media LinkedIn"
-                className="inline-flex size-9 items-center justify-center rounded-full border border-white/15 text-neutral-300 hover:border-white hover:text-white transition-colors duration-200"
+                className="inline-flex size-9 items-center justify-center rounded-full border border-white/15 text-neutral-300 hover:border-[#CCFF00] hover:text-[#CCFF00] transition-colors duration-200"
               >
                 <svg viewBox="0 0 24 24" fill="currentColor" className="size-4" aria-hidden="true">
                   <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zm7.5 0h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-7.8c0-1.86-.03-4.25-2.59-4.25-2.59 0-2.99 2.02-2.99 4.12V23h-4V8z" />

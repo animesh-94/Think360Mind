@@ -244,7 +244,7 @@ const SERVICE_PILLARS: Record<
   }
 > = {
   foundations: {
-    label: 'What We Do Best',
+    label: 'Brand Marketing',
     subtitle: 'Brand & Digital Foundations',
     items: [
       {

@@ -68,7 +68,7 @@ export function ElseAboutSection() {
           360° is how Think360 Media thinks, creates, and grows brands: uniting branding,
           creativity, media, performance, and communication under one shared vision. Every brand
           deserves a meaningful presence wherever its audience is, built through consistent
-          experiences that inspire trust, recognition, and long-term relationships.
+          experiences that inspire trust, recognition and long-term relationships.
         </motion.p>
 
         <motion.div variants={itemVariants} className="mt-10 sm:mt-11">
