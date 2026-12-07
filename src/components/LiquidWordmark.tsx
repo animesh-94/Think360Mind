@@ -17,6 +17,7 @@ interface Cell {
 export function LiquidWordmark() {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const mediaLabelRef = useRef<HTMLSpanElement>(null);
   const isTouchRef = useRef(false);
 
   useEffect(() => {
@@ -68,7 +69,7 @@ export function LiquidWordmark() {
       ctx.setTransform(currentDpr, 0, 0, currentDpr, 0, 0);
 
       const isMobile = width < 640;
-      cellSize = width < 420 ? 3.5 : isMobile ? 4 : width < 1024 ? 7.5 : 10;
+      cellSize = isMobile ? 5 : width < 1024 ? 9 : 13;
       cols = Math.ceil(width / cellSize);
       rows = Math.ceil(height / cellSize);
 
@@ -86,28 +87,44 @@ export function LiquidWordmark() {
       octx.textAlign = 'center';
       octx.textBaseline = 'middle';
 
-      const wordmark = 'Think360Media';
-      const verticalStretch = isMobile ? 1.42 : 1.5;
-      let fontSize = Math.floor(width * (isMobile ? 0.16 : 0.15));
+      const wordmark = 'Think360';
+      let fontSize = Math.floor(width * (isMobile ? 0.24 : 0.22));
       octx.font = `800 ${fontSize}px Manrope, sans-serif`;
       const measured = octx.measureText(wordmark).width;
-      const maxTextWidth = width * (isMobile ? 0.94 : 0.96);
+      const maxTextWidth = width * (isMobile ? 0.92 : 0.94);
       if (measured > maxTextWidth) {
         fontSize = Math.floor(fontSize * (maxTextWidth / measured));
         octx.font = `800 ${fontSize}px Manrope, sans-serif`;
       }
-      // Guard vertically after condensed stretch so ascenders/descenders never clip
-      const maxTextHeight = (height * 0.84) / verticalStretch;
+      // Guard vertically so ascenders/descenders and the tucked MEDIA lockup stay centered with breathing room
+      const maxTextHeight = height * 0.68;
       if (fontSize > maxTextHeight) {
         fontSize = Math.floor(maxTextHeight);
         octx.font = `800 ${fontSize}px Manrope, sans-serif`;
       }
 
-      octx.save();
-      octx.translate(width / 2, height / 2);
-      octx.scale(1, verticalStretch);
-      octx.fillText(wordmark, 0, 0);
-      octx.restore();
+      const centerY = height * 0.44;
+      octx.fillText(wordmark, width / 2, centerY);
+
+      const metrics = octx.measureText(wordmark);
+      const rightEdge =
+        width / 2 + (metrics.actualBoundingBoxRight || metrics.width / 2);
+      const glyphBottom =
+        centerY + (metrics.actualBoundingBoxDescent || fontSize * 0.37);
+      const rightInset = Math.max(0, width - rightEdge);
+      const mediaFontSize = Math.max(11, Math.min(34, Math.round(fontSize * 0.13)));
+      const mediaTop = Math.min(
+        height - mediaFontSize - 6,
+        Math.round(glyphBottom + Math.max(8, fontSize * 0.085))
+      );
+
+      if (mediaLabelRef.current) {
+        mediaLabelRef.current.style.right = `${rightInset.toFixed(1)}px`;
+        mediaLabelRef.current.style.top = `${mediaTop}px`;
+        mediaLabelRef.current.style.fontSize = `${mediaFontSize}px`;
+        mediaLabelRef.current.style.opacity = '1';
+      }
+
       const imgData = octx.getImageData(0, 0, width, height).data;
 
       cells = [];
@@ -121,8 +138,14 @@ export function LiquidWordmark() {
           const alpha = imgData[idx + 3];
           const isInside = alpha > 80;
 
+          // Keep the clean typography zone under "60" free of stray dust glyphs
+          const inMediaZone =
+            px > rightEdge - mediaFontSize * 7.2 &&
+            px < rightEdge + mediaFontSize &&
+            py > glyphBottom + 2;
+
           let hasNeighbor = false;
-          if (!isInside) {
+          if (!isInside && !inMediaZone) {
             const checkDist = cellSize * 2;
             for (let dy = -checkDist; dy <= checkDist; dy += checkDist) {
               for (let dx = -checkDist; dx <= checkDist; dx += checkDist) {
@@ -137,7 +160,10 @@ export function LiquidWordmark() {
 
           const dustChance = isMobile ? 0.08 : 0.16;
           const ambientChance = isMobile ? 0.004 : 0.01;
-          const isDust = !isInside && (hasNeighbor ? Math.random() < dustChance : Math.random() < ambientChance);
+          const isDust =
+            !isInside &&
+            !inMediaZone &&
+            (hasNeighbor ? Math.random() < dustChance : Math.random() < ambientChance);
           if (isInside || isDust) {
             cells.push({
               x: c * cellSize + cellSize / 2,
@@ -197,7 +223,7 @@ export function LiquidWordmark() {
       ctx.setTransform(currentDpr, 0, 0, currentDpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
-      const glyphFontSize = width < 640 ? Math.max(4, cellSize - 0.5) : Math.max(6.5, cellSize - 1.5);
+      const glyphFontSize = width < 640 ? 5.5 : Math.max(8, cellSize - 2);
       ctx.font = `600 ${glyphFontSize}px monospace`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -341,9 +367,17 @@ export function LiquidWordmark() {
     <div className="relative w-full overflow-hidden">
       <div
         ref={containerRef}
-        className="relative w-full h-[144px] sm:h-[300px] lg:h-[420px] flex items-center justify-center select-none overflow-hidden"
+        className="relative w-full h-[156px] sm:h-[320px] lg:h-[430px] flex items-center justify-center select-none overflow-hidden"
       >
         <canvas ref={canvasRef} aria-hidden="true" className="w-full h-full block" />
+        <span
+          ref={mediaLabelRef}
+          aria-hidden="true"
+          style={{ opacity: 0, letterSpacing: '0.62em', marginRight: '-0.62em' }}
+          className="pointer-events-none absolute font-sans font-normal uppercase leading-none text-white/95 transition-opacity duration-200"
+        >
+          MEDIA
+        </span>
       </div>
     </div>
   );
