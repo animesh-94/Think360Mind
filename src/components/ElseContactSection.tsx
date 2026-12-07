@@ -171,11 +171,15 @@ export function ElseContactSection() {
                 </span>
                 <span>www.Think360media.in</span>
               </a>
-              <div className="flex items-start gap-3 text-neutral-400 leading-relaxed max-w-xs">
+              <div className="flex items-start gap-3 text-neutral-400 leading-relaxed max-w-sm">
                 <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/[0.03] text-neutral-400 mt-0.5">
                   <MapPin className="size-3.5" aria-hidden="true" />
                 </span>
-                <span>Shram Jeevan Premises, Office no. 408, Wadala, Mumbai, Maharashtra 400037</span>
+                <span>
+                  Office No. 408, Shram Jeevan Premises,
+                  <br />
+                  Wadala, Mumbai, Maharashtra &ndash; 400037.
+                </span>
               </div>
             </div>
 

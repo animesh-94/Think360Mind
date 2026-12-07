@@ -1,7 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import React, { useEffect, useRef } from 'react';
 
 const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+-*/:=.';
 
@@ -19,27 +18,10 @@ export function LiquidWordmark() {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const isTouchRef = useRef(false);
-  const [showCursorPill, setShowCursorPill] = useState(false);
-  const [cursorPos, setCursorPos] = useState({ x: -999, y: -999 });
-  const cursorTargetRef = useRef({ x: -999, y: -999 });
 
   useEffect(() => {
     isTouchRef.current = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
   }, []);
-
-  useEffect(() => {
-    if (!showCursorPill || isTouchRef.current) return;
-    let animId = 0;
-    const updateCursor = () => {
-      setCursorPos((prev) => ({
-        x: prev.x < 0 ? cursorTargetRef.current.x : prev.x + (cursorTargetRef.current.x - prev.x) * 0.16,
-        y: prev.y < 0 ? cursorTargetRef.current.y : prev.y + (cursorTargetRef.current.y - prev.y) * 0.16,
-      }));
-      animId = requestAnimationFrame(updateCursor);
-    };
-    animId = requestAnimationFrame(updateCursor);
-    return () => cancelAnimationFrame(animId);
-  }, [showCursorPill]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -86,7 +68,7 @@ export function LiquidWordmark() {
       ctx.setTransform(currentDpr, 0, 0, currentDpr, 0, 0);
 
       const isMobile = width < 640;
-      cellSize = width < 420 ? 3.5 : isMobile ? 4 : width < 1024 ? 7 : 9;
+      cellSize = width < 420 ? 3.5 : isMobile ? 4 : width < 1024 ? 7.5 : 10;
       cols = Math.ceil(width / cellSize);
       rows = Math.ceil(height / cellSize);
 
@@ -105,6 +87,7 @@ export function LiquidWordmark() {
       octx.textBaseline = 'middle';
 
       const wordmark = 'Think360Media';
+      const verticalStretch = isMobile ? 1.42 : 1.5;
       let fontSize = Math.floor(width * (isMobile ? 0.16 : 0.15));
       octx.font = `800 ${fontSize}px Manrope, sans-serif`;
       const measured = octx.measureText(wordmark).width;
@@ -113,14 +96,18 @@ export function LiquidWordmark() {
         fontSize = Math.floor(fontSize * (maxTextWidth / measured));
         octx.font = `800 ${fontSize}px Manrope, sans-serif`;
       }
-      // Also guard vertically so ascenders/descenders never clip on short containers
-      const maxTextHeight = height * 0.78;
+      // Guard vertically after condensed stretch so ascenders/descenders never clip
+      const maxTextHeight = (height * 0.84) / verticalStretch;
       if (fontSize > maxTextHeight) {
         fontSize = Math.floor(maxTextHeight);
         octx.font = `800 ${fontSize}px Manrope, sans-serif`;
       }
 
-      octx.fillText(wordmark, width / 2, height / 2);
+      octx.save();
+      octx.translate(width / 2, height / 2);
+      octx.scale(1, verticalStretch);
+      octx.fillText(wordmark, 0, 0);
+      octx.restore();
       const imgData = octx.getImageData(0, 0, width, height).data;
 
       cells = [];
@@ -216,17 +203,12 @@ export function LiquidWordmark() {
       ctx.textBaseline = 'middle';
 
       const pointerRadius = 120;
-      const clearRadius = isTouchRef.current ? 0 : 44;
 
       for (let i = 0; i < cells.length; i++) {
         const cell = cells[i];
         const dx = cell.x - mousePos.x;
         const dy = cell.y - mousePos.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
-
-        if (clearRadius > 0 && dist < clearRadius) {
-          continue;
-        }
 
         const isNearPointer = dist < pointerRadius;
         const effectiveInterval = isNearPointer ? 45 : cell.rerollInterval;
@@ -321,9 +303,6 @@ export function LiquidWordmark() {
       mousePos.x = x;
       mousePos.y = y;
 
-      cursorTargetRef.current = { x: e.clientX, y: e.clientY };
-      setShowCursorPill(true);
-
       addRipple(x, y, 26);
     };
 
@@ -340,7 +319,6 @@ export function LiquidWordmark() {
     const handlePointerLeave = () => {
       mousePos.x = -999;
       mousePos.y = -999;
-      setShowCursorPill(false);
     };
 
     canvas.addEventListener('mousemove', handlePointerMove);
@@ -363,28 +341,9 @@ export function LiquidWordmark() {
     <div className="relative w-full overflow-hidden">
       <div
         ref={containerRef}
-        className="relative w-full h-[104px] sm:h-[220px] lg:h-[320px] flex items-center justify-center select-none overflow-hidden"
+        className="relative w-full h-[144px] sm:h-[300px] lg:h-[420px] flex items-center justify-center select-none overflow-hidden"
       >
-        <Link
-          href="/#contact"
-          aria-label="Contact Think360Media"
-          className="block w-full h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-white"
-        >
-          <canvas ref={canvasRef} aria-hidden="true" className="w-full h-full block" />
-        </Link>
-
-        {showCursorPill && cursorPos.x > 0 && (
-          <span
-            aria-hidden="true"
-            style={{
-              transform: `translate(${cursorPos.x}px, ${cursorPos.y}px) translate(-50%, -50%)`,
-            }}
-            className="fixed top-0 left-0 pointer-events-none z-50 px-5 py-2.5 rounded-full bg-white text-black text-xs font-extrabold tracking-wide shadow-[0_6px_24px_rgba(0,0,0,0.65)] flex items-center gap-1.5"
-          >
-            <span>Contact Us</span>
-            <span>→</span>
-          </span>
-        )}
+        <canvas ref={canvasRef} aria-hidden="true" className="w-full h-full block" />
       </div>
     </div>
   );
