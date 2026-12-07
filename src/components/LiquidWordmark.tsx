@@ -18,27 +18,28 @@ interface Cell {
 export function LiquidWordmark() {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [isTouchDevice, setIsTouchDevice] = useState(false);
+  const isTouchRef = useRef(false);
+  const [showCursorPill, setShowCursorPill] = useState(false);
   const [cursorPos, setCursorPos] = useState({ x: -999, y: -999 });
-  const [cursorTarget, setCursorTarget] = useState({ x: -999, y: -999 });
-  const [isPointerOver, setIsPointerOver] = useState(false);
+  const cursorTargetRef = useRef({ x: -999, y: -999 });
 
   useEffect(() => {
-    setIsTouchDevice('ontouchstart' in window || navigator.maxTouchPoints > 0);
+    isTouchRef.current = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
   }, []);
 
   useEffect(() => {
-    let animId: number;
+    if (!showCursorPill || isTouchRef.current) return;
+    let animId = 0;
     const updateCursor = () => {
       setCursorPos((prev) => ({
-        x: prev.x + (cursorTarget.x - prev.x) * 0.15,
-        y: prev.y + (cursorTarget.y - prev.y) * 0.15,
+        x: prev.x < 0 ? cursorTargetRef.current.x : prev.x + (cursorTargetRef.current.x - prev.x) * 0.16,
+        y: prev.y < 0 ? cursorTargetRef.current.y : prev.y + (cursorTargetRef.current.y - prev.y) * 0.16,
       }));
       animId = requestAnimationFrame(updateCursor);
     };
     animId = requestAnimationFrame(updateCursor);
     return () => cancelAnimationFrame(animId);
-  }, [cursorTarget]);
+  }, [showCursorPill]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -49,9 +50,11 @@ export function LiquidWordmark() {
     if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cancelled = false;
 
     let width = 0;
     let height = 0;
+    let currentDpr = 1;
     let cols = 0;
     let rows = 0;
     let cellSize = 12;
@@ -63,28 +66,27 @@ export function LiquidWordmark() {
 
     let isVisible = true;
     let isTabVisible = !document.hidden;
-    let animFrameId: number;
+    let animFrameId = 0;
 
     const mousePos = { x: -999, y: -999 };
 
     const initGrid = () => {
+      if (cancelled) return;
       const rect = container.getBoundingClientRect();
-      width = Math.floor(rect.width || container.clientWidth || 1280);
-      height =
-        width < 640
-          ? Math.floor(Math.max(130, Math.min(180, width * 0.42)))
-          : Math.floor(Math.max(300, Math.min(440, width * 0.34)));
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const nextWidth = Math.max(240, Math.floor(rect.width || container.clientWidth || 360));
+      const nextHeight = Math.max(100, Math.floor(rect.height || container.clientHeight || 130));
 
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
+      width = nextWidth;
+      height = nextHeight;
+      currentDpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.scale(dpr, dpr);
+      canvas.width = Math.round(width * currentDpr);
+      canvas.height = Math.round(height * currentDpr);
 
-      cellSize = width < 640 ? 7 : 13;
+      ctx.setTransform(currentDpr, 0, 0, currentDpr, 0, 0);
+
+      const isMobile = width < 640;
+      cellSize = width < 420 ? 3.5 : isMobile ? 4 : width < 1024 ? 7 : 9;
       cols = Math.ceil(width / cellSize);
       rows = Math.ceil(height / cellSize);
 
@@ -102,15 +104,23 @@ export function LiquidWordmark() {
       octx.textAlign = 'center';
       octx.textBaseline = 'middle';
 
-      let fontSize = Math.floor(width * 0.22);
+      const wordmark = 'Think360Media';
+      let fontSize = Math.floor(width * (isMobile ? 0.16 : 0.15));
       octx.font = `800 ${fontSize}px Manrope, sans-serif`;
-      const measured = octx.measureText('Think360').width;
-      if (measured > width * 0.94) {
-        fontSize = Math.floor(fontSize * ((width * 0.94) / measured));
+      const measured = octx.measureText(wordmark).width;
+      const maxTextWidth = width * (isMobile ? 0.94 : 0.96);
+      if (measured > maxTextWidth) {
+        fontSize = Math.floor(fontSize * (maxTextWidth / measured));
+        octx.font = `800 ${fontSize}px Manrope, sans-serif`;
+      }
+      // Also guard vertically so ascenders/descenders never clip on short containers
+      const maxTextHeight = height * 0.78;
+      if (fontSize > maxTextHeight) {
+        fontSize = Math.floor(maxTextHeight);
         octx.font = `800 ${fontSize}px Manrope, sans-serif`;
       }
 
-      octx.fillText('Think360', width / 2, height / 2);
+      octx.fillText(wordmark, width / 2, height / 2);
       const imgData = octx.getImageData(0, 0, width, height).data;
 
       cells = [];
@@ -122,7 +132,7 @@ export function LiquidWordmark() {
 
           const idx = (py * width + px) * 4;
           const alpha = imgData[idx + 3];
-          const isInside = alpha > 90;
+          const isInside = alpha > 80;
 
           let hasNeighbor = false;
           if (!isInside) {
@@ -131,14 +141,16 @@ export function LiquidWordmark() {
               for (let dx = -checkDist; dx <= checkDist; dx += checkDist) {
                 const nx = Math.min(width - 1, Math.max(0, px + dx));
                 const ny = Math.min(height - 1, Math.max(0, py + dy));
-                if (imgData[(ny * width + nx) * 4 + 3] > 90) {
+                if (imgData[(ny * width + nx) * 4 + 3] > 80) {
                   hasNeighbor = true;
                 }
               }
             }
           }
 
-          const isDust = !isInside && (hasNeighbor ? Math.random() < 0.16 : Math.random() < 0.01);
+          const dustChance = isMobile ? 0.08 : 0.16;
+          const ambientChance = isMobile ? 0.004 : 0.01;
+          const isDust = !isInside && (hasNeighbor ? Math.random() < dustChance : Math.random() < ambientChance);
           if (isInside || isDust) {
             cells.push({
               x: c * cellSize + cellSize / 2,
@@ -147,7 +159,9 @@ export function LiquidWordmark() {
               glyph: GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
               rerollInterval: 80 + Math.random() * 520,
               lastReroll: performance.now() - Math.random() * 600,
-              baseBrightness: isInside ? 0.38 + Math.random() * 0.45 : 0.12 + Math.random() * 0.15,
+              baseBrightness: isInside
+                ? (isMobile ? 0.52 : 0.4) + Math.random() * 0.45
+                : 0.12 + Math.random() * 0.15,
             });
           }
         }
@@ -187,17 +201,22 @@ export function LiquidWordmark() {
     };
 
     const render = (now: number) => {
+      if (cancelled) return;
       if (!prefersReducedMotion && isVisible && isTabVisible) {
         stepWaves();
       }
 
+      // Always re-assert DPR transform so mobile browser surface reallocations never draw at 0.5x scale
+      ctx.setTransform(currentDpr, 0, 0, currentDpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
-      ctx.font = `600 ${Math.max(8, cellSize - 2)}px monospace`;
+
+      const glyphFontSize = width < 640 ? Math.max(4, cellSize - 0.5) : Math.max(6.5, cellSize - 1.5);
+      ctx.font = `600 ${glyphFontSize}px monospace`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
       const pointerRadius = 120;
-      const clearRadius = isTouchDevice ? 0 : 44;
+      const clearRadius = isTouchRef.current ? 0 : 44;
 
       for (let i = 0; i < cells.length; i++) {
         const cell = cells[i];
@@ -228,10 +247,10 @@ export function LiquidWordmark() {
         const offsetX = Math.max(-2.5, Math.min(2.5, waveVal * 0.14));
         const offsetY = Math.max(-2.5, Math.min(2.5, waveVal * 0.14));
 
-        if (crest > 0.2 || pointerBoost > 0.18 || alpha > 0.68) {
+        if (crest > 0.2 || pointerBoost > 0.18 || alpha > 0.65) {
           ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
         } else {
-          ctx.fillStyle = `rgba(180, 180, 180, ${alpha.toFixed(2)})`;
+          ctx.fillStyle = `rgba(185, 185, 185, ${alpha.toFixed(2)})`;
         }
 
         ctx.fillText(cell.glyph, cell.x + offsetX, cell.y + offsetY);
@@ -245,6 +264,7 @@ export function LiquidWordmark() {
     initGrid();
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
+        if (cancelled) return;
         initGrid();
         render(performance.now());
       });
@@ -257,8 +277,9 @@ export function LiquidWordmark() {
     }
 
     const resizeObserver = new ResizeObserver(() => {
+      if (cancelled) return;
       initGrid();
-      if (prefersReducedMotion) render(performance.now());
+      render(performance.now());
     });
     resizeObserver.observe(container);
 
@@ -267,9 +288,14 @@ export function LiquidWordmark() {
         entries.forEach((entry) => {
           const wasVisible = isVisible;
           isVisible = entry.isIntersecting;
-          if (!wasVisible && isVisible && !prefersReducedMotion) {
-            cancelAnimationFrame(animFrameId);
-            animFrameId = requestAnimationFrame(render);
+          if (!wasVisible && isVisible) {
+            initGrid();
+            if (!prefersReducedMotion) {
+              cancelAnimationFrame(animFrameId);
+              animFrameId = requestAnimationFrame(render);
+            } else {
+              render(performance.now());
+            }
           }
         });
       },
@@ -287,6 +313,7 @@ export function LiquidWordmark() {
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
     const handlePointerMove = (e: MouseEvent) => {
+      if (isTouchRef.current) return;
       const rect = canvas.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
@@ -294,8 +321,8 @@ export function LiquidWordmark() {
       mousePos.x = x;
       mousePos.y = y;
 
-      setCursorTarget({ x: e.clientX, y: e.clientY });
-      setIsPointerOver(true);
+      cursorTargetRef.current = { x: e.clientX, y: e.clientY };
+      setShowCursorPill(true);
 
       addRipple(x, y, 26);
     };
@@ -306,14 +333,14 @@ export function LiquidWordmark() {
         const t = e.touches[0];
         const x = t.clientX - rect.left;
         const y = t.clientY - rect.top;
-        addRipple(x, y, 32);
+        addRipple(x, y, 30);
       }
     };
 
     const handlePointerLeave = () => {
       mousePos.x = -999;
       mousePos.y = -999;
-      setIsPointerOver(false);
+      setShowCursorPill(false);
     };
 
     canvas.addEventListener('mousemove', handlePointerMove);
@@ -321,6 +348,7 @@ export function LiquidWordmark() {
     canvas.addEventListener('touchmove', handleTouchMove, { passive: true });
 
     return () => {
+      cancelled = true;
       cancelAnimationFrame(animFrameId);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
@@ -329,13 +357,13 @@ export function LiquidWordmark() {
       canvas.removeEventListener('mouseleave', handlePointerLeave);
       canvas.removeEventListener('touchmove', handleTouchMove);
     };
-  }, [isTouchDevice]);
+  }, []);
 
   return (
-    <div className="relative w-full">
+    <div className="relative w-full overflow-hidden">
       <div
         ref={containerRef}
-        className="relative w-full h-[150px] sm:h-[340px] lg:h-[420px] flex items-center justify-center select-none overflow-hidden"
+        className="relative w-full h-[104px] sm:h-[220px] lg:h-[320px] flex items-center justify-center select-none overflow-hidden"
       >
         <Link
           href="/#contact"
@@ -345,7 +373,7 @@ export function LiquidWordmark() {
           <canvas ref={canvasRef} aria-hidden="true" className="w-full h-full block" />
         </Link>
 
-        {!isTouchDevice && isPointerOver && cursorPos.x > 0 && (
+        {showCursorPill && cursorPos.x > 0 && (
           <span
             aria-hidden="true"
             style={{

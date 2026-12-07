@@ -227,6 +227,33 @@
   animation: vui-border-spin var(--vui-duration, 5.5s) linear infinite;
 }
 
+@keyframes maple-fall {
+  0% {
+    transform: translate3d(0, -36px, 0);
+  }
+  100% {
+    transform: translate3d(0, 680px, 0);
+  }
+}
+
+@keyframes maple-sway {
+  0%,
+  100% {
+    transform: translate3d(-14px, 0, 0) rotate(var(--start-rot, 0deg)) scaleX(var(--scale-x, 1));
+  }
+  50% {
+    transform: translate3d(16px, 0, 0) rotate(calc(var(--start-rot, 0deg) + 46deg)) scaleX(var(--scale-x, 1));
+  }
+}
+
+.maple-leaf-fall {
+  animation: maple-fall var(--fall-duration, 10s) linear var(--fall-delay, 0s) infinite;
+}
+
+.maple-leaf-sway {
+  animation: maple-sway var(--sway-duration, 4s) ease-in-out var(--sway-delay, 0s) infinite;
+}
+
 .motion-paused,
 .motion-paused * {
   animation-play-state: paused !important;
@@ -240,7 +267,9 @@
   .animate-spotlight,
   .animate-shimmer-slide,
   .animate-spin-around,
-  .vui-neon-border {
+  .vui-neon-border,
+  .maple-leaf-fall,
+  .maple-leaf-sway {
     animation: none !important;
   }
 }

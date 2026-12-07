@@ -15,7 +15,7 @@ const MOBILE_MENU_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-const LOGO_ROTATION_TERMS = [
+const MOBILE_LOGO_TERMS = [
   'Media',
   'Branding',
   'Creative',
@@ -27,6 +27,18 @@ const LOGO_ROTATION_TERMS = [
   'PR',
 ];
 
+const DESKTOP_LOGO_TERMS = [
+  'Media',
+  'Branding',
+  'Creative',
+  'Performance',
+  'SEO',
+  'AI',
+  '',
+  'Social',
+  'Public Relations',
+];
+
 function Think360AnimatedLogo({
   reducedMotion,
   size = 'desktop',
@@ -35,17 +47,18 @@ function Think360AnimatedLogo({
   size?: 'mobile' | 'desktop';
 }) {
   const [termIndex, setTermIndex] = useState(0);
+  const isMobile = size === 'mobile';
+  const terms = isMobile ? MOBILE_LOGO_TERMS : DESKTOP_LOGO_TERMS;
 
   useEffect(() => {
     if (reducedMotion) return;
     const id = window.setInterval(() => {
-      setTermIndex((prev) => (prev + 1) % LOGO_ROTATION_TERMS.length);
+      setTermIndex((prev) => (prev + 1) % terms.length);
     }, 2200);
     return () => window.clearInterval(id);
-  }, [reducedMotion]);
+  }, [reducedMotion, terms.length]);
 
-  const currentTerm = reducedMotion ? 'Media' : LOGO_ROTATION_TERMS[termIndex];
-  const isMobile = size === 'mobile';
+  const currentTerm = reducedMotion ? 'Media' : terms[termIndex % terms.length];
   const wordmarkTextClass = isMobile
     ? 'text-[21px] leading-none'
     : 'text-[26px] lg:text-[30px] leading-none';
@@ -72,7 +85,7 @@ function Think360AnimatedLogo({
 
       {/* Masked vertical ticker slot cycling through capabilities + clean empty pause */}
       <span
-        className={`relative inline-flex min-w-[78px] sm:min-w-[106px] items-center overflow-hidden py-0.5 font-sans font-bold tracking-[-0.015em] text-[#CCFF00] ${suffixTextClass}`}
+        className={`relative inline-flex min-w-[78px] sm:min-w-[144px] items-center overflow-hidden py-0.5 font-sans font-bold tracking-[-0.015em] text-[#CCFF00] ${suffixTextClass}`}
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.span

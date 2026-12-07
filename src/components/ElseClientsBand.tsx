@@ -13,6 +13,7 @@ interface ClientLogo {
 
 const CLIENT_LOGOS_ROW_1: ClientLogo[] = [
   { name: 'Arch Events', src: '/assets/client-logos/arch-events.jpg' },
+  { name: 'Ajinkya Tours', src: '/assets/client-logos/ajinkya-tours.jpg' },
   { name: 'Heartlink', src: '/assets/client-logos/heartlink.jpg' },
   { name: 'Urban Dancera', src: '/assets/client-logos/urban-dancera.jpg' },
   { name: 'Kidway Global Online School', src: '/assets/client-logos/kidway.jpg' },

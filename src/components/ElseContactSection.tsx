@@ -3,19 +3,9 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { AlertCircle, ArrowRight, CheckCircle2, Globe, Loader2, MapPin, Phone } from 'lucide-react';
-import { FallingLeaves } from 'falling-leaves/react';
+import { MapleLeavesOverlay } from './ui/maple-leaves-overlay';
 
 const SMOOTH_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
-
-// Authentic natural autumn Maple tree leaf colors
-const NATURAL_MAPLE_COLORS = [
-  '#B22222', // Crimson maple
-  '#C84B11', // Burnt autumn orange
-  '#D96B1B', // Sugar maple amber-orange
-  '#9E2A2B', // Deep russet red
-  '#C95B1C', // Warm copper maple
-  '#E0911E', // Golden autumn maple
-];
 
 interface FormState {
   name: string;
@@ -119,7 +109,7 @@ export function ElseContactSection() {
 
   // Apple / Google minimalist input styling: slim, airy, crisp border & soft focus ring
   const inputClass = (field: keyof FormState) =>
-    `w-full rounded-xl border bg-white/88 px-3.5 py-2.5 font-sans text-[14px] text-[#1D1D1F] placeholder:text-[#86868B] backdrop-blur-[2px] transition-all duration-200 focus:outline-hidden ${
+    `w-full rounded-xl border bg-white/78 px-3.5 py-2.5 font-sans text-[14px] text-[#1D1D1F] placeholder:text-[#86868B] backdrop-blur-[1.5px] transition-all duration-200 focus:outline-hidden ${
       fieldErrors[field]
         ? 'border-red-500 focus:border-red-600 focus:ring-[3px] focus:ring-red-500/15'
         : 'border-[#D2D2D7] hover:border-[#AEAEB2] focus:border-[#1D1D1F] focus:ring-[3px] focus:ring-black/8'
@@ -129,7 +119,7 @@ export function ElseContactSection() {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative z-50 w-full bg-black text-white pt-16 pb-24 sm:pt-24 sm:pb-32 border-t border-white/10"
+      className="relative z-50 w-full bg-black text-white pt-16 pb-14 sm:pt-24 sm:pb-28 border-t border-white/10"
     >
       <div className="mx-auto max-w-[1060px] px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -185,7 +175,7 @@ export function ElseContactSection() {
                 <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/[0.03] text-neutral-400 mt-0.5">
                   <MapPin className="size-3.5" aria-hidden="true" />
                 </span>
-                <span>Shram Jeevan Premises, Office no. 408, Wadala 400037</span>
+                <span>Shram Jeevan Premises, Office no. 408, Wadala, Mumbai, Maharashtra 400037</span>
               </div>
             </div>
 
@@ -226,20 +216,8 @@ export function ElseContactSection() {
             className="order-1 lg:order-2 lg:col-span-7"
           >
             <div className="relative overflow-hidden rounded-2xl border border-neutral-200/90 bg-white p-6 sm:p-8 text-[#1D1D1F] shadow-[0_20px_60px_rgba(0,0,0,0.45)]">
-              {/* Natural Maple Tree Falling Leaves Layer (scoped cleanly inside the form card) */}
-              <FallingLeaves
-                shapes={['maple']}
-                colors={NATURAL_MAPLE_COLORS}
-                count={18}
-                size={[15, 26]}
-                speed={[0.45, 1.1]}
-                wind={[-0.3, 0.45]}
-                sway={[0.35, 0.85]}
-                rotationSpeed={[-1.2, 1.2]}
-                opacity={0.72}
-                zIndex={1}
-                respectReducedMotion={true}
-              />
+              {/* GPU-composited natural autumn maple leaves (consistent across mobile & desktop DPR) */}
+              <MapleLeavesOverlay />
 
               <div className="relative z-10">
                 <div className="mb-5">
@@ -328,7 +306,7 @@ export function ElseContactSection() {
                           aria-invalid={Boolean(fieldErrors.phone)}
                           value={formData.phone}
                           onChange={handleChange}
-                          placeholder="+91 70454 05070"
+                          placeholder="+91 XXXXX XXXXX"
                           className={`h-11 ${inputClass('phone')}`}
                         />
                         {fieldErrors.phone && (

@@ -27,7 +27,7 @@ const DECK_CARDS: ShowcaseWork[] = [
     client: 'Heartlink',
     tag: 'Branding & Editorial',
     title: 'A Rare Kind of Connection',
-    image: '/IMG_3557.JPG.jpeg',
+    image: '/assets/showcase/heartlink.jpg',
     imagePosition: 'object-center',
     summary:
       'Bespoke matchmaking and family consulting campaign blending warm editorial print storytelling with modern digital brand positioning.',
@@ -45,8 +45,8 @@ const DECK_CARDS: ShowcaseWork[] = [
     client: 'Bellurét',
     tag: 'Beauty Launch & D2C',
     title: "It's Live. And It's Yours First.",
-    image: '/IMG_3441.JPG.jpeg',
-    imagePosition: 'object-center',
+    image: '/assets/showcase/belluret.jpg',
+    imagePosition: 'object-top',
     summary:
       'Luxury ribbon-wrapped product launch creative and Bellurét Cercle early-access prebook campaign across skincare and scalp care.',
     impact: 'High-intent launch prebooks & cohesive luxury shelf presence',
@@ -63,7 +63,7 @@ const DECK_CARDS: ShowcaseWork[] = [
     client: 'Country Hills Resort',
     tag: 'Hospitality & Social',
     title: 'Pet-Friendly Villa Getaways',
-    image: '/IMG_3560.PNG',
+    image: '/assets/showcase/country-hills.jpg',
     imagePosition: 'object-center',
     summary:
       'Warm lifestyle hospitality creatives highlighting family stays and pet-friendly villas designed to convert weekend getaway planners.',
@@ -81,7 +81,7 @@ const DECK_CARDS: ShowcaseWork[] = [
     client: 'Kidway Global',
     tag: 'EdTech & Lead Gen',
     title: 'Think. Learn. Lead.',
-    image: '/IMG_3556.JPG.jpeg',
+    image: '/assets/showcase/kidway-global.jpg',
     imagePosition: 'object-top',
     summary:
       'High-clarity admission creatives spotlighting 1-to-1 online classes and dedicated learning support for children with special needs.',
@@ -99,9 +99,8 @@ const DECK_CARDS: ShowcaseWork[] = [
     client: 'BHN CarePlus+',
     tag: 'Healthcare & Trust',
     title: 'Professional Care. Personal Attention.',
-    image: '/IMG_3558.JPG.jpeg',
+    image: '/assets/showcase/bhn-careplus.jpg',
     imagePosition: 'object-top',
-    gallery: ['/IMG_3558.JPG.jpeg', '/IMG_3555.JPG.jpeg'],
     summary:
       'Compassionate healthcare creatives across Assisted Living, CarePlus+ Dementia Care, and Home Healthcare in Mumbai and Pune.',
     impact: 'Direct family enquiries built on clinical trust & empathy',
@@ -118,7 +117,7 @@ const DECK_CARDS: ShowcaseWork[] = [
     client: 'Ajinkya Tours',
     tag: 'Travel & Performance',
     title: 'Plan Your Spiritual Getaway',
-    image: '/IMG_3554.JPG.jpeg',
+    image: '/assets/showcase/ajinkya-tours.jpg',
     imagePosition: 'object-top',
     summary:
       'Structured 8-day pilgrimage & sightseeing tour creatives highlighting destinations, full inclusions, and instant enquiry response.',
@@ -136,12 +135,8 @@ const DECK_CARDS: ShowcaseWork[] = [
     client: 'QSR & Café Campaigns',
     tag: 'Food & Social Media',
     title: 'Broke but Hungry? We Got You.',
-    image: '/Paneer%20Burger%20and%20Treats%20Poster%20(1).png',
+    image: '/assets/showcase/qsr-cafe.jpg',
     imagePosition: 'object-center',
-    gallery: [
-      '/Paneer%20Burger%20and%20Treats%20Poster%20(1).png',
-      '/Friends,%20Food,%20and%20Study%20Breaks%20(1).png',
-    ],
     summary:
       'Bold menu posters and student-focused Study Break Combo creatives crafted for cravings, local buzz, and repeat café footfall.',
     impact: 'Scroll-stopping QSR engagement & combo-offer conversion',
@@ -480,7 +475,7 @@ export function ElseHeroStage() {
                         }
                       }}
                       aria-label={`Open ${work.client}`}
-                      className="group relative block h-full w-full overflow-hidden rounded-[20px] sm:rounded-[24px] border border-white/28 bg-gradient-to-br from-white/[0.15] via-white/[0.06] to-black/55 text-left backdrop-blur-md backdrop-saturate-150 shadow-[inset_0_1px_0_rgba(255,255,255,0.42),inset_0_-1px_0_rgba(255,255,255,0.1),0_24px_56px_rgba(0,0,0,0.74)] transition-[border-color,box-shadow] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/75 hover:shadow-[inset_0_1.5px_0_rgba(255,255,255,0.68),0_34px_80px_rgba(0,0,0,0.92)] focus-visible:outline-2 focus-visible:outline-white"
+                      className="group relative block h-full w-full overflow-hidden rounded-[20px] sm:rounded-[24px] border border-white/16 bg-[#111214] text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.22),inset_0_-1px_0_rgba(255,255,255,0.06),0_24px_56px_rgba(0,0,0,0.78)] transition-[border-color,box-shadow] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/45 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_34px_80px_rgba(0,0,0,0.92)] focus-visible:outline-2 focus-visible:outline-white"
                     >
                       <motion.div
                         layoutId={`image-${work.id}-${id}`}
@@ -490,18 +485,18 @@ export function ElseHeroStage() {
                         <img
                           src={work.image}
                           alt={work.client}
-                          className={`h-full w-full object-cover ${work.imagePosition ?? 'object-center'} opacity-92 transition-opacity duration-300 group-hover:opacity-100`}
+                          className={`h-full w-full object-cover ${work.imagePosition ?? 'object-center'} opacity-94 transition-[opacity,filter] duration-300 group-hover:opacity-100`}
                         />
                       </motion.div>
 
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-[linear-gradient(130deg,rgba(255,255,255,0.22)_0%,rgba(255,255,255,0.04)_36%,transparent_60%)]"
+                        className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.09)_0%,rgba(255,255,255,0.02)_34%,transparent_58%)]"
                       />
 
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/88 via-black/22 to-transparent"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/88 via-black/26 to-black/15"
                       />
 
                       <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between p-3.5 sm:p-4">
