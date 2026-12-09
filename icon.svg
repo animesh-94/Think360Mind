@@ -1,5 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#000000" />
-  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="900" font-size="22" letter-spacing="-1">360.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#000000" />
+  <!-- Top and bottom orbital arcs echoing the Think360 Media brand mark -->
+  <path
+    d="M 118 176 A 164 164 0 0 1 372 146"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="22"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 394 336 A 164 164 0 0 1 118 336"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="22"
+    stroke-linecap="round"
+  />
+  <!-- Signature Neon Volt orbital accent dot -->
+  <circle cx="384" cy="156" r="28" fill="#CCFF00" />
+  <!-- Bold centered 360 mark -->
+  <text
+    x="256"
+    y="298"
+    text-anchor="middle"
+    fill="#FFFFFF"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    font-weight="900"
+    font-size="146"
+    letter-spacing="-6"
+  >360</text>
 </svg>
-

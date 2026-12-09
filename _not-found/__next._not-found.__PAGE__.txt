@@ -1,28 +1,43 @@
 1:"$Sreact.fragment"
-2:"static/chunks/app/layout-7a8b79bc46137165.js"
-3:I[9136,["177","$2"],"SmoothScroll"]
-4:I[7121,[],""]
-5:I[4581,[],""]
-c:I[484,[],"OutletBoundary"]
-d:"$Sreact.suspense"
-10:"ViewportBoundary"
-11:I[484,[],"$10"]
-12:"MetadataBoundary"
-13:I[484,[],"$12"]
-14:I[6869,[],"IconMark"]
+3:"static/chunks/app/layout-7a8b79bc46137165.js"
+4:I[9136,["177","$3"],"SmoothScroll"]
+5:I[7121,[],""]
+6:I[4581,[],""]
+d:I[484,[],"OutletBoundary"]
+e:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[484,[],"$11"]
+13:"MetadataBoundary"
+14:I[484,[],"$13"]
 :HL["/_next/static/css/fd4cf9c49e66d22b.css","style"]
-7:X
-a:X
-a:C
-b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],null,["$","$Lc",null,{"children":["$","$d",null,{"name":"Next.MetadataOutlet","children":"$@e"}]}]]}],"p":"$@f","v":null,"s":"$7"}}]]
-8:[["children",{"s":"_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@9","v":"$a","s":"$7"},"c":"$Qb"}]]
-0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/fd4cf9c49e66d22b.css","precedence":"next"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":["$","body",null,{"className":"min-h-dvh bg-black text-[var(--text-primary)] antialiased","children":[["$","$L3",null,{}],["$","a",null,{"href":"#main-content","className":"sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-black focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white","children":"Skip to main content"}],["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}]}]]}],"p":"$@6","v":null,"s":"$7"},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L11",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L13",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Think360 Media — 360° Growth Partner | Building Brands From Every Angle"}],["$","meta","1",{"name":"description","content":"Think360 Media brings branding, creativity, media, performance, and communication together under one shared vision to build consistent, memorable, and future-ready brands."}],["$","meta","2",{"name":"keywords","content":"Think360 Media,360 Growth Partner,branding and creative agency Mumbai,performance marketing,social media marketing,SEO,media planning and buying,AI marketing solutions,Wadala Mumbai digital agency"}],["$","link","3",{"rel":"icon","href":"/icon.svg?a6baf9d9fcba1012","type":"image/svg+xml","sizes":"any"}],["$","$L14","4",{}]]}]}],null]}],null]}],"p":"$@15","v":null,"s":"$7"}},"a":"$@16","u":"$@17","b":"6NkZ_PrxHSP-th6nITeh2"}
-e:null
-7:300
-17:true
-7:C
-16:0
-9:"$undefined"
-6:"$undefined"
-15:"$undefined"
-f:"$undefined"
+2:[["$","iframe",null,{"src":"https://www.googletagmanager.com/ns.html?id=GTM-PRDSX5G5","height":"0","width":"0","style":{"display":"none","visibility":"hidden"}}],["$","iframe",null,{"src":"https://www.googletagmanager.com/ns.html?id=GTM-WRDKWC4H","height":"0","width":"0","style":{"display":"none","visibility":"hidden"}}]]
+8:X
+b:X
+b:C
+c:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],null,["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":null,"s":"$8"}}]]
+9:[["children",{"s":"_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@a","v":"$b","s":"$8"},"c":"$Qc"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/fd4cf9c49e66d22b.css","precedence":"next"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n              window.dataLayer = window.dataLayer || [];\n              window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });\n              function gtag(){dataLayer.push(arguments);}\n              gtag('js', new Date());\n            "}}],["$","script",null,{"async":true,"src":"https://www.googletagmanager.com/gtm.js?id=GTM-PRDSX5G5"}],["$","script",null,{"async":true,"src":"https://www.googletagmanager.com/gtm.js?id=GTM-WRDKWC4H"}],["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"[{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Think360 Media\",\"url\":\"https://www.think360media.in\",\"logo\":\"https://www.think360media.in/icon-512x512.png\",\"telephone\":\"+91-7045405070\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Office No. 408, Shram Jeevan Premises, Wadala\",\"addressLocality\":\"Mumbai\",\"addressRegion\":\"Maharashtra\",\"postalCode\":\"400037\",\"addressCountry\":\"IN\"},\"sameAs\":[\"https://www.instagram.com/think360media_?bqrl=MXNzcWI3cm02YzVlYw==\",\"https://www.linkedin.com/company/think360media/\"]},{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"name\":\"Think360 Media\",\"url\":\"https://www.think360media.in\"}]"}}]]}],["$","body",null,{"className":"min-h-dvh bg-black text-[var(--text-primary)] antialiased","children":[["$","noscript",null,{"children":"$2"}],["$","$L4",null,{}],["$","a",null,{"href":"#main-content","className":"sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-black focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-white","children":"Skip to main content"}],["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}]]}]]}],"p":"$@7","v":null,"s":"$8"},"c":"$Q9"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Think360 Media — 360° Growth Partner | Building Brands From Every Angle"}],["$","meta","1",{"name":"description","content":"Think360 Media brings branding, creativity, media, performance, and communication together under one shared vision to build consistent, memorable, and future-ready brands."}],["$","link","2",{"rel":"manifest","href":"/site.webmanifest"}],["$","meta","3",{"name":"keywords","content":"Think360 Media,360 Growth Partner,branding and creative agency Mumbai,performance marketing,social media marketing,SEO,media planning and buying,AI marketing solutions,Wadala Mumbai digital agency"}],["$","link","4",{"rel":"canonical","href":"https://www.think360media.in"}],["$","meta","5",{"name":"google-site-verification","content":"HIuhZvD9MqGRa3KQruPWvPomdCJ72WJkFvxOVQp_-MQ"}],["$","meta","6",{"property":"og:title","content":"Think360 Media — 360° Growth Partner | Building Brands From Every Angle"}],["$","meta","7",{"property":"og:description","content":"Think360 Media brings branding, creativity, media, performance, and communication together under one shared vision to build consistent, memorable, and future-ready brands."}],["$","meta","8",{"property":"og:url","content":"https://www.think360media.in"}],["$","meta","9",{"property":"og:site_name","content":"Think360 Media"}],["$","meta","10",{"property":"og:image","content":"https://www.think360media.in/icon-512x512.png"}],["$","meta","11",{"property":"og:image:width","content":"512"}],["$","meta","12",{"property":"og:image:height","content":"512"}],"$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d","$L1e","$L1f","$L20","$L21","$L22"]}]}],null]}],null]}],"p":"$@23","v":null,"s":"$8"}},"a":"$@24","u":"$@25","b":"N81YOHX6lZaUlvVDeqLBy"}
+26:I[6869,[],"IconMark"]
+f:null
+15:["$","meta","13",{"property":"og:image:alt","content":"Think360 Media Logo"}]
+16:["$","meta","14",{"property":"og:type","content":"website"}]
+17:["$","meta","15",{"name":"twitter:card","content":"summary"}]
+18:["$","meta","16",{"name":"twitter:title","content":"Think360 Media — 360° Growth Partner"}]
+19:["$","meta","17",{"name":"twitter:description","content":"Building Brands From Every Angle — Branding, Creative, Media, Performance & AI Solutions."}]
+1a:["$","meta","18",{"name":"twitter:image","content":"https://www.think360media.in/icon-512x512.png"}]
+1b:["$","link","19",{"rel":"shortcut icon","href":"/favicon.ico"}]
+1c:["$","link","20",{"rel":"icon","href":"/favicon.ico","sizes":"any"}]
+1d:["$","link","21",{"rel":"icon","href":"/favicon-48x48.png","sizes":"48x48","type":"image/png"}]
+1e:["$","link","22",{"rel":"icon","href":"/favicon-96x96.png","sizes":"96x96","type":"image/png"}]
+1f:["$","link","23",{"rel":"icon","href":"/icon-192x192.png","sizes":"192x192","type":"image/png"}]
+20:["$","link","24",{"rel":"icon","href":"/icon-512x512.png","sizes":"512x512","type":"image/png"}]
+21:["$","link","25",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png","sizes":"180x180","type":"image/png"}]
+22:["$","$L26","26",{}]
+8:300
+25:true
+8:C
+24:0
+a:"$undefined"
+7:"$undefined"
+23:"$undefined"
+10:"$undefined"
